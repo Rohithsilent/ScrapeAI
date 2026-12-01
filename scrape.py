@@ -1,7 +1,23 @@
+import os
+
+from bs4 import BeautifulSoup
+from dotenv import load_dotenv
 from selenium.webdriver import Remote, ChromeOptions
 from selenium.webdriver.chromium.remote_connection import ChromiumRemoteConnection
-from bs4 import BeautifulSoup
-SBR_WEBDRIVER = 'https://REDACTED@brd.superproxy.io:9515'
+
+load_dotenv()
+
+_BRIGHTDATA_USERNAME = os.environ.get("BRIGHTDATA_USERNAME")
+_BRIGHTDATA_PASSWORD = os.environ.get("BRIGHTDATA_PASSWORD")
+
+if not _BRIGHTDATA_USERNAME or not _BRIGHTDATA_PASSWORD:
+    raise RuntimeError(
+        "Set BRIGHTDATA_USERNAME and BRIGHTDATA_PASSWORD in the environment or a local .env file"
+    )
+
+SBR_WEBDRIVER = (
+    f"https://{_BRIGHTDATA_USERNAME}:{_BRIGHTDATA_PASSWORD}@brd.superproxy.io:9515"
+)
 
 def scrape_website(website):
     print('Launching chrome browser...')
